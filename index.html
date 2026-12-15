@@ -240,6 +240,7 @@ const goLot=()=>map.fitBounds(lotB.pad(0.6));
 fetch('data/lote30_aprox.geojson').then(r=>r.json()).then(g=>{
   const gj=L.geoJSON(g,{style:{color:'#f2b84b',weight:3,dashArray:'9 6',fillColor:'#f2b84b',fillOpacity:.08},interactive:false}).addTo(lotLayer);
   lotB=gj.getBounds();window.__lot=lotB;
+  if(small){const c=B.getCenter(),l=lotB.getCenter();map.setView([(c.lat+2*l.lat)/3,(c.lng+2*l.lng)/3],17,{animate:false});}
   L.tooltip({permanent:true,direction:'top',className:'lotlabel',offset:[0,-2],interactive:false}).setLatLng([lotB.getNorth(),lotB.getCenter().lng]).setContent('Lote 30').addTo(lotLayer);
 });
 $('zLote').onclick=goLot;
