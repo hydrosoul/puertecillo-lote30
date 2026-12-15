@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lote 30 · Punta Puertecillo</title>
+<link rel="stylesheet" href="vendor/pannellum.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<script src="vendor/pannellum.js"></script>
+<script src="vendor/leaflet.js"></script>
+<style>
+:root{--bg:#0f1a1f;--card:#17262d;--line:#27404a;--txt:#eaf1f3;--mut:#9db3bb;--acc:#f2b84b;--sea:#4fb3c9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:28px 24px 12px;max-width:1280px;margin:0 auto}
+header h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:.2px}
+header p{margin:4px 0 0;color:var(--mut);font-size:clamp(15px,2vw,18px)}
+nav{position:sticky;top:0;z-index:20;background:rgba(15,26,31,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1280px;margin:0 auto;display:flex;gap:6px;padding:8px 20px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--txt);text-decoration:none;padding:9px 16px;border-radius:999px;font-size:15px;border:1px solid transparent}
+nav a.on{background:var(--acc);color:#1b1405;font-weight:600}
+nav a:not(.on):hover{border-color:var(--line)}
+main{max-width:1280px;margin:0 auto;padding:8px 20px 60px}
+section{padding-top:32px}
+h2{font-size:clamp(22px,3vw,28px);margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:#24444f;color:#bfe7f1;margin-right:6px}
+.badge.w{background:#4a3a12;color:#ffd98a}
+model-viewer{width:100%;height:min(70vh,640px);background:linear-gradient(#bcd9e6,#e6eef0)}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.pad{padding:16px 18px}
+.note{font-size:14px;color:var(--mut)}
+.stage{position:relative}
+.stage img{display:block;width:100%;height:auto}
+.stage svg,.stage .ov{position:absolute;inset:0;width:100%;height:100%}
+.ov{opacity:0;transition:opacity .2s;pointer-events:none}
+.ov.show{opacity:1}
+.tools{display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.tg{display:inline-flex;align-items:center;gap:8px;background:#0f1a1f;border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--txt)}
+.tg input{accent-color:var(--acc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#0f1a1f;color:var(--txt);padding:10px 16px;border-radius:12px;font-size:15px;cursor:pointer;min-height:44px}
+.chip.on{background:var(--acc);color:#1b1405;border-color:var(--acc);font-weight:700}
+.chip small{display:block;font-size:11px;opacity:.8;font-weight:400}
+#pano{width:100%;height:min(66vh,600px);background:#000}
+.floor{display:flex;gap:6px;align-items:flex-end;height:150px;margin-top:8px}
+.floor div{flex:1;background:#24444f;border-radius:6px 6px 0 0;position:relative;min-height:6px}
+.floor div.on{background:var(--acc)}
+.floor span{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:12px;color:var(--mut);padding-bottom:3px}
+.k{font-size:34px;font-weight:700;color:var(--acc);line-height:1}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.dl .card{padding:16px 18px}
+.dl h3{margin:0 0 4px;font-size:17px}
+.btn{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:10px;background:var(--acc);color:#1b1405;font-weight:700;text-decoration:none;font-size:14px}
+.btn.off{background:#2a3b43;color:#8aa0a8}
+footer{color:var(--mut);font-size:13px;padding:24px 20px;max-width:1280px;margin:0 auto;border-top:1px solid var(--line)}
+@media(max-width:820px){.row{grid-template-columns:1fr}header{padding:20px 16px 8px}main{padding:4px 14px 40px}.chip{padding:10px 13px}#pano{height:52vh}}
+
+#map{width:100%;height:min(72vh,680px);background:#0b1317}
+.leaflet-container{font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.cota{white-space:nowrap;background:rgba(15,26,31,.75);color:#ffe9a8;border:0;border-radius:6px;padding:0 5px;font-size:12px;font-weight:700;box-shadow:none}
+.cota:before{display:none}
+.lotlabel{background:rgba(15,26,31,.85);color:#fff;border:1px solid #f2b84b;border-radius:8px;font-weight:600;font-size:13px;box-shadow:none}
+.lotlabel:before{display:none}
+.pin{width:30px;height:30px;border-radius:50%;background:#4fb3c9;border:3px solid #fff;color:#04202a;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px rgba(0,0,0,.6);cursor:pointer}
+.pbar{height:6px;background:#0f1a1f;border-radius:99px;overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sm{border:1px solid var(--line);background:#0f1a1f;color:var(--txt);padding:9px 14px;border-radius:10px;font-size:14px;cursor:pointer;min-height:40px}
+.sm.on{background:var(--acc);color:#1b1405;border-color:var(--acc);font-weight:700}
+.panowrap{position:relative}
+.panoctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.panoctl button{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(15,26,31,.8);color:#fff;font-size:20px;cursor:pointer}
+.panoctl button.t{font-size:12px}
+</style></head><body>
+
+<body>
+<header><h1>Lote 30 · Punta Puertecillo</h1><p>Vuelo con dron del 12 de diciembre de 2026</p></header>
+<nav><div class="in" id="nav">
+<a href="#modelo" class="on">Modelo 3D</a><a href="#aerea">Vista aérea</a><a href="#vistas">Vistas 360 por altura</a><a href="#descargas">Descargas</a></div></nav>
+<main>
+
+<section id="modelo">
+<h2>Modelo 3D</h2>
+<p class="sub">Gira con el dedo o el mouse, acerca con dos dedos o la rueda. La vista es siempre desde arriba, porque el modelo no tiene cara por debajo.</p>
+<div class="card">
+<model-viewer id="mv" camera-controls touch-action="pan-y" orientation="0deg -90deg 0deg" camera-orbit="25deg 48deg 60%" min-camera-orbit="auto 0deg 12%" max-camera-orbit="auto 85deg auto" field-of-view="35deg" interaction-prompt="none" shadow-intensity="0" exposure="1" loading="eager" reveal="auto"></model-viewer>
+<div class="pad"><span class="badge">Modelo real</span><span class="badge" id="mvBadge">Texturas de alta resolución</span>
+<div class="pbar"><i id="mvBar"></i></div>
+<div class="ctl"><button class="sm" id="mvHi">Textura alta (50 MB)</button><button class="sm" id="mvLo">Textura liviana (22 MB)</button></div>
+<p class="note" style="margin:10px 0 0" id="mvNote">Malla y textura del vuelo del 12 de diciembre, 404 fotos. En el celular se carga la versión liviana para que no se trabe.</p></div>
+</div></section>
+
+<section id="aerea">
+<h2>Vista aérea</h2>
+<p class="sub">Ortomosaico del vuelo a resolución completa. Acerca con la rueda, con dos dedos o con los botones, hasta ver detalles de pocos centímetros.</p>
+<div class="card">
+<div class="tools">
+<label class="tg"><input type="checkbox" id="cCurvas"> Curvas de nivel cada 1 m</label>
+<label class="tg"><input type="checkbox" id="cLote" checked> Borde del lote</label>
+<label class="tg"><input type="checkbox" id="cPuntos" checked> Puntos de fotos 360</label>
+<button class="sm" id="zLote">Ir al lote</button><button class="sm" id="zTodo">Ver todo el terreno</button>
+</div>
+<div id="map"></div>
+<div class="pad"><span class="badge">Ortomosaico real, 2 cm por píxel</span><span class="badge">Curvas generadas del modelo de terreno</span><span class="badge w">Borde del lote aproximado, no es mensura</span>
+<p class="note" style="margin:8px 0 0">Las curvas son una primera lectura y falta compararlas con el levantamiento Geovista 2015. Las cotas son las del modelo del dron y no están amarradas al nivel del mar oficial. Toca un punto azul para ver la foto 360 de ese lugar.</p></div>
+</div></section>
+
+<section id="vistas">
+<h2>Vistas 360 por altura</h2>
+<p class="sub">Elige el lugar y la altura para ver qué mar y qué cerros se ven desde ahí. Sirve para decidir entre casa a nivel de suelo o en palafitos.</p>
+<div class="card">
+<div class="tools" style="gap:18px">
+<div><div class="note" style="margin-bottom:6px">Lugar</div><div class="chips" id="places"></div></div>
+<div style="flex:1;min-width:260px"><div class="note" style="margin-bottom:6px">Altura de los ojos sobre el suelo</div><div class="chips" id="heights"></div></div>
+</div>
+<div class="row">
+<div class="panowrap"><div id="pano"></div>
+<div class="panoctl"><button class="t" id="pIn" title="Acercar" aria-label="Acercar">Más</button><button class="t" id="pOut" title="Alejar" aria-label="Alejar">Menos</button><button class="t" id="pFs" title="Pantalla completa" aria-label="Pantalla completa">Grande</button></div></div>
+<div class="pad">
+<div class="note">Estás viendo</div>
+<div class="k" id="kH">2 m</div>
+<div id="kP" style="font-size:18px;margin:6px 0 2px"></div>
+<div class="note" id="kF" style="margin-bottom:10px"></div>
+<div class="floor" id="floor"></div>
+<p class="note" style="margin-top:14px">Equivalencia de pisos aproximada, para una casa sobre palafitos. La altura se calculó desde el punto de despegue y puede tener un error de 2 a 3 m.</p>
+</div></div>
+<div class="pad" style="border-top:1px solid var(--line)"><span class="badge">Fotos 360 reales, 12.000 × 6.000 px</span><span class="badge w">Alturas aproximadas</span></div>
+</div></section>
+
+<section id="descargas">
+<h2>Descargas</h2>
+<p class="sub">Los archivos pesados son para el arquitecto o para abrir en QGIS. Se están preparando y estarán en Google Drive.</p>
+<div class="dl">
+<div class="card"><h3>Ortomosaico GeoTIFF</h3><div class="note">603 MB · 22.647 × 18.144 px · 2 cm por píxel</div><a class="btn off">Próximamente en Google Drive</a></div>
+<div class="card"><h3>Modelo 3D completo (GLB)</h3><div class="note">95 MB · malla y textura original</div><a class="btn off">Próximamente en Google Drive</a></div>
+<div class="card"><h3>Terreno y superficie (DTM y DSM)</h3><div class="note">82 MB y 79 MB · 5 cm por píxel</div><a class="btn off">Próximamente en Google Drive</a></div>
+<div class="card"><h3>Curvas de nivel cada 1 m (GeoJSON)</h3><div class="note">1,4 MB · se abre en QGIS · cotas del modelo del dron</div><a class="btn" href="data/curvas_1m.geojson" download>Descargar ahora</a></div>
+<div class="card"><h3>Curvas de nivel cada 0,5 m (GPKG)</h3><div class="note">Para QGIS y para comparar con Geovista</div><a class="btn off">Próximamente en Google Drive</a></div>
+<div class="card"><h3>Fotos 360 originales</h3><div class="note">11 esferas de 12.000 × 6.000 px, unos 46 MB cada una</div><a class="btn off">Próximamente en Google Drive</a></div>
+<div class="card"><h3>Informe de calidad</h3><div class="note">PDF del procesamiento</div><a class="btn off">Próximamente en Google Drive</a></div>
+</div></section>
+</main>
+<footer>Lote 30 · Punta Puertecillo · Vuelo del 12 de diciembre de 2026 · El borde del lote es aproximado y no reemplaza una mensura. Mapa con Leaflet, fotos 360 con Pannellum y modelo con model-viewer.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const ES={loadingLabel:'Cargando...',loadButtonLabel:'Toca para cargar la foto 360',genericWebGLError:'Tu navegador no tiene el soporte WebGL necesario para mostrar esta foto 360.',textureSizeError:'Esta foto 360 es muy grande para tu dispositivo.',unknownError:'No se pudo mostrar la foto 360.',noPanoramaError:'Falta la foto 360.',fileAccessError:'No se pudo abrir el archivo.',malformedURLError:'La dirección de la foto no es válida.'};
+
+// ===== Modelo 3D =====
+const mv=$('mv');
+const small=innerWidth<820||(navigator.deviceMemory&&navigator.deviceMemory<=4);
+function loadModel(hi){
+  $('mvBar').style.width='0%';
+  mv.src=hi?'modelo_lote30_2048.glb':'modelo_lote30_1024.glb';
+  $('mvHi').classList.toggle('on',hi);$('mvLo').classList.toggle('on',!hi);
+  $('mvBadge').textContent=hi?'Texturas de alta resolución':'Texturas livianas';
+}
+mv.addEventListener('progress',e=>{const p=e.detail.totalProgress;$('mvBar').style.width=Math.round(p*100)+'%';$('mvBar').parentNode.style.display=p>=1?'none':'block'});
+$('mvHi').onclick=()=>loadModel(true);$('mvLo').onclick=()=>loadModel(false);
+if(small)mv.setAttribute('camera-orbit','25deg 48deg 95%');
+loadModel(!small);
+
+// ===== Vista aérea =====
+const B=[[-34.09138018,-71.95784772],[-34.08822993,-71.95283082]];
+const map=L.map('map',{minZoom:16,maxZoom:24,zoomSnap:0.5,maxBounds:L.latLngBounds(B).pad(0.35),zoomControl:false,attributionControl:true});
+L.control.zoom({zoomInTitle:'Acercar',zoomOutTitle:'Alejar'}).addTo(map);
+map.attributionControl.setPrefix('Leaflet');
+L.control.scale({metric:true,imperial:false,position:'bottomleft'}).addTo(map);
+L.tileLayer('tiles/{z}/{x}/{y}.webp',{minNativeZoom:15,maxNativeZoom:23,maxZoom:24,tileSize:256,bounds:L.latLngBounds(B),attribution:'Ortomosaico del vuelo, 2 cm por píxel'}).addTo(map);
+map.fitBounds(B);
+const lotLayer=L.layerGroup().addTo(map), curLayer=L.layerGroup(), ptLayer=L.layerGroup().addTo(map);
+fetch('data/lote30_aprox.geojson').then(r=>r.json()).then(g=>{
+  const gj=L.geoJSON(g,{style:{color:'#f2b84b',weight:3,dashArray:'10 7',fillColor:'#f2b84b',fillOpacity:.12}}).addTo(lotLayer);
+  const b=gj.getBounds();window.__lot=b;
+  gj.bindTooltip('Lote 30, aproximado, no es mensura',{permanent:true,direction:'center',className:'lotlabel'});
+  $('zLote').onclick=()=>map.fitBounds(b.pad(0.4));
+});
+$('zTodo').onclick=()=>map.fitBounds(B);
+fetch('data/curvas_1m.geojson').then(r=>r.json()).then(g=>{
+  L.geoJSON(g,{style:f=>({color:f.properties.mayor?'#ffe27a':'#fff3c4',weight:f.properties.mayor?2:1,opacity:f.properties.mayor?.95:.7}),interactive:false}).addTo(curLayer);
+  g.features.filter(f=>f.properties.mayor&&f.geometry.coordinates.length>40).forEach(f=>{
+    const c=f.geometry.coordinates,m=c[Math.floor(c.length/2)];
+    L.marker([m[1],m[0]],{interactive:false,icon:L.divIcon({className:'',html:'<span class="cota">'+f.properties.z+' m</span>',iconSize:[0,0]})}).addTo(curLayer);
+  });
+});
+$('cCurvas').onchange=e=>e.target.checked?curLayer.addTo(map):map.removeLayer(curLayer);
+$('cLote').onchange=e=>e.target.checked?lotLayer.addTo(map):map.removeLayer(lotLayer);
+$('cPuntos').onchange=e=>e.target.checked?ptLayer.addTo(map):map.removeLayer(ptLayer);
+[['E1',-34.091026,-71.954391,'Punto alto sur'],['E4',-34.091128,-71.954264,'23 m al sureste']].forEach(([k,la,lo,n])=>{
+  const m=L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div class="pin">'+k+'</div>',iconSize:[30,30],iconAnchor:[15,15]}),title:n}).addTo(ptLayer);
+  m.bindTooltip('Foto 360: '+n+'. Toca para verla',{direction:'top',offset:[0,-14]});
+  m.on('click',()=>{place=k;cur=S.filter(s=>s.p===k)[0];render();$('vistas').scrollIntoView({behavior:'smooth'})});
+});
+
+// ===== Vistas 360 =====
+const S=[
+{p:'E1',n:'Punto alto sur',h:2,d:'E1_2_0m_1654'},{p:'E1',n:'Punto alto sur',h:5,d:'E1_5_0m_1657'},{p:'E1',n:'Punto alto sur',h:8,d:'E1_8_0m_1700'},{p:'E1',n:'Punto alto sur',h:11.3,d:'E1_11_3m_1703'},{p:'E1',n:'Punto alto sur',h:13.5,d:'E1_13_5m_1705'},
+{p:'E4',n:'Punto 23 m al sureste',h:2,d:'E4_2_0m_1713'},{p:'E4',n:'Punto 23 m al sureste',h:5,d:'E4_5_0m_1715'},{p:'E4',n:'Punto 23 m al sureste',h:8,d:'E4_8_0m_1716'},{p:'E4',n:'Punto 23 m al sureste',h:11.4,d:'E4_11_4m_1717'},{p:'E4',n:'Punto 23 m al sureste',h:13.6,d:'E4_13_6m_1718'},{p:'E4',n:'Punto 23 m al sureste',h:29.8,d:'E4_29_8m_1719'}];
+const FL=h=>h<4?['A nivel de suelo','Casa sin palafitos']:h<6.5?['Piso 2','Casa sobre palafitos']:h<9.5?['Piso 3','Casa sobre palafitos, tercer piso']:h<15?['Sobre el piso 3','Mirador o techo']:['Altura de dron','Solo referencia, sobre lo construible'];
+const fmt=h=>String(h).replace('.',',');
+let place='E1',cur=S[0],viewer=null;
+function drawPlaces(){const el=$('places');el.innerHTML='';
+[['E1','Punto alto sur'],['E4','23 m al sureste']].forEach(([k,n])=>{const b=document.createElement('button');b.className='chip'+(k===place?' on':'');b.innerHTML=n+'<small>'+(k==='E1'?'5 alturas':'6 alturas')+'</small>';b.onclick=()=>{place=k;const same=S.filter(s=>s.p===k);cur=same.find(s=>s.h===cur.h)||same[0];render()};el.appendChild(b)})}
+function drawHeights(){const el=$('heights');el.innerHTML='';
+S.filter(s=>s.p===place).forEach(s=>{const b=document.createElement('button');b.className='chip'+(s===cur?' on':'');b.innerHTML=fmt(s.h)+' m<small>'+FL(s.h)[0]+'</small>';b.onclick=()=>{cur=s;render()};el.appendChild(b)})}
+function drawFloor(){const el=$('floor');el.innerHTML='';const L2=S.filter(s=>s.p===place);const mx=Math.max(...L2.map(s=>s.h));
+L2.forEach(s=>{const d=document.createElement('div');d.style.height=Math.max(6,s.h/mx*100)+'%';if(s===cur)d.className='on';d.innerHTML='<span>'+fmt(s.h)+'</span>';el.appendChild(d)})}
+let token=0;
+function render(){drawPlaces();drawHeights();drawFloor();const [a,b]=FL(cur.h);
+$('kH').textContent=fmt(cur.h)+' m';$('kP').textContent=a+' · '+cur.n;$('kF').textContent=b;
+const my=++token;
+fetch('esferas/'+cur.d+'/config.json').then(r=>r.json()).then(cfg=>{
+  if(my!==token)return;
+  cfg.multiRes.basePath='esferas/'+cur.d;
+  cfg.multiRes.equirectangularThumbnail=undefined;
+  Object.assign(cfg,{autoLoad:true,showControls:false,hfov:95,minHfov:25,maxHfov:120,pitch:-3,compass:false,strings:ES});
+  if(viewer){try{cfg.yaw=viewer.getYaw();cfg.hfov=viewer.getHfov();cfg.pitch=viewer.getPitch();viewer.destroy()}catch(e){}}
+  viewer=pannellum.viewer('pano',cfg);window.__pano=viewer;
+});}
+$('pIn').onclick=()=>viewer&&viewer.setHfov(viewer.getHfov()-15);
+$('pOut').onclick=()=>viewer&&viewer.setHfov(viewer.getHfov()+15);
+$('pFs').onclick=()=>viewer&&viewer.toggleFullscreen();
+render();
+
+// ===== menú =====
+const links=[...document.querySelectorAll('#nav a')];
+addEventListener('scroll',()=>{let c=links[0];for(const a of links){const s=document.querySelector(a.getAttribute('href'));if(s.getBoundingClientRect().top<120)c=a}links.forEach(a=>a.classList.toggle('on',a===c))});
+</script></body></html>
